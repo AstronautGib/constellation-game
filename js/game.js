@@ -36,6 +36,11 @@ const CONSTELLATIONS = [
     points: [
       [0.20, 0.30], [0.28, 0.38], [0.36, 0.34],
       [0.44, 0.42], [0.50, 0.30], [0.58, 0.22], [0.62, 0.32]
+    ],
+    facts: [
+      'Ursa Minor means "Little Bear" in Latin.',
+      'Its brightest star, Polaris, sits almost directly above Earth\'s north pole.',
+      'Because Polaris barely moves in the sky, sailors have used it for navigation for centuries.'
     ]
   },
   {
@@ -44,6 +49,11 @@ const CONSTELLATIONS = [
       [0.30, 0.20], [0.70, 0.20],
       [0.45, 0.45], [0.55, 0.45],
       [0.35, 0.75], [0.50, 0.75], [0.65, 0.75]
+    ],
+    facts: [
+      'Orion is named after a hunter in Greek mythology.',
+      'Its three-star "belt" is one of the most recognizable patterns in the night sky.',
+      'The Orion Nebula, visible to the naked eye, is a stellar nursery where new stars are forming right now.'
     ]
   }
 ];

@@ -21,8 +21,7 @@ Once the game is playable, a custom-trained RL agent learns to fly the same cour
 | Training visibility | TensorBoard |
 
 ## Project Status
-
-🚧 Early development — building the core game mechanics first, RL training to follow.
+Early development — building the core game mechanics first, RL training to follow.
 
 - [ ] Jetpack physics (thrust, drift, fuel)
 - [ ] Star collection & constellation completion logic

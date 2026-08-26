@@ -137,6 +137,16 @@ html, body {
   opacity: 0.9;
 }
 
+.fact {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--starlight);
+  opacity: 0.7;
+  max-width: 420px;
+}
+
 .hint {
   font-family: var(--font-mono);
   font-size: 13px;
