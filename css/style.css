@@ -1,0 +1,186 @@
+/* ---------------------------------------------------------
+   constellation-game — visual identity
+
+   Palette:
+     --void        #05070D   deep space background
+     --nebula      #1B1035   nebula gradient tint
+     --flame       #FF7A45   jetpack thrust (warm, kinetic)
+     --starlight   #F4F1EA   stars / primary text (warm white)
+     --thread      #6EE7D8   constellation glow-thread (signature element)
+     --danger      #FF4D6D   hazards (debris, black holes — later)
+
+   Type:
+     Display  — Space Grotesk  (title, headings — geometric, spacey, not a cliché serif)
+     Utility  — JetBrains Mono (HUD readouts — cockpit/instrumentation feel)
+--------------------------------------------------------- */
+
+:root {
+  --void: #05070D;
+  --nebula: #1B1035;
+  --flame: #FF7A45;
+  --starlight: #F4F1EA;
+  --thread: #6EE7D8;
+  --danger: #FF4D6D;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--void);
+}
+
+#game-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(27, 16, 53, 0.9) 0%, rgba(5, 7, 13, 0) 55%),
+    radial-gradient(ellipse at 80% 75%, rgba(27, 16, 53, 0.7) 0%, rgba(5, 7, 13, 0) 50%),
+    var(--void);
+}
+
+/* ---------------- HUD ---------------- */
+
+#hud {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  font-family: var(--font-mono);
+  color: var(--starlight);
+  z-index: 10;
+  user-select: none;
+}
+
+.hud-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.hud-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  opacity: 0.6;
+  width: 48px;
+}
+
+.hud-value {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.fuel-bar {
+  width: 140px;
+  height: 8px;
+  border: 1px solid rgba(244, 241, 234, 0.3);
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(244, 241, 234, 0.05);
+}
+
+.fuel-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--flame);
+  transition: width 0.15s linear, background 0.3s ease;
+}
+
+/* ---------------- Overlays (title / complete) ---------------- */
+
+#title-screen,
+#complete-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 20;
+  background: rgba(5, 7, 13, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 6vw, 56px);
+  color: var(--starlight);
+  letter-spacing: -0.01em;
+}
+
+.title.small {
+  font-size: clamp(24px, 4vw, 36px);
+}
+
+.subtitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--thread);
+  margin-top: 12px;
+  opacity: 0.9;
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--starlight);
+  opacity: 0.55;
+  margin-top: 20px;
+}
+
+.hint kbd {
+  font-family: var(--font-mono);
+  border: 1px solid rgba(244, 241, 234, 0.35);
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin: 0 2px;
+}
+
+.start-button {
+  margin-top: 32px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--void);
+  background: var(--flame);
+  border: none;
+  border-radius: 4px;
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.start-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(255, 122, 69, 0.35);
+}
+
+.start-button:focus-visible {
+  outline: 2px solid var(--thread);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-button,
+  .fuel-fill {
+    transition: none;
+  }
+}

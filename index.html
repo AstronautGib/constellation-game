@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>constellation-game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <canvas id="game-canvas"></canvas>
+
+  <!-- HUD: fuel + stars collected, styled like a cockpit readout -->
+  <div id="hud">
+    <div class="hud-row">
+      <span class="hud-label">FUEL</span>
+      <div class="fuel-bar"><div id="fuel-fill" class="fuel-fill"></div></div>
+    </div>
+    <div class="hud-row">
+      <span class="hud-label">STARS</span>
+      <span id="star-count" class="hud-value">0 / 0</span>
+    </div>
+  </div>
+
+  <!-- Title / start overlay -->
+  <div id="title-screen">
+    <h1 class="title">constellation-game</h1>
+    <p class="subtitle">Guide the cat through the dark. Chart the sky.</p>
+    <p class="hint">Press <kbd>Space</kbd> to thrust &middot; <kbd>&larr;</kbd><kbd>&rarr;</kbd> to steer</p>
+    <button id="start-button" class="start-button">Launch</button>
+  </div>
+
+  <!-- End-of-constellation overlay -->
+  <div id="complete-screen" class="hidden">
+    <h2 class="title small">Constellation complete</h2>
+    <p id="complete-subtitle" class="subtitle"></p>
+    <button id="next-button" class="start-button">Continue</button>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
